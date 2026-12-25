@@ -1,7 +1,6 @@
-import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Cours } from '../../models/cours';
 import { Catalogue } from '../../services/catalogue';
 import { Inscriptions } from '../../services/inscriptions';
 import { Session } from '../../services/session';
@@ -15,12 +14,12 @@ import { nomComplet } from '../../validators/nom-complet';
 })
 export class Inscription implements OnInit {
   private session = inject(Session);
-  private catalogue = inject(Catalogue);
+  catalogue = inject(Catalogue);
   inscriptions = inject(Inscriptions);
 
-  @Input() id = ''; // reçoit le :id de l'URL
+  id = input.required<string>(); // reçoit le :id de l'URL
+  cours = computed(() => this.catalogue.trouver(Number(this.id())));
 
-  cours = signal<Cours | null>(null);
   confirmation = signal('');
   envoiEnCours = signal(false);
   erreur = signal('');
@@ -37,10 +36,6 @@ export class Inscription implements OnInit {
   ngOnInit() {
     // Pré-remplit le nom avec celui de l'utilisateur connecté
     this.form.patchValue({ nom: this.session.nom() });
-    this.catalogue.trouver(Number(this.id)).subscribe({
-      next: (c) => this.cours.set(c),
-      error: () => this.erreur.set('Ce cours est introuvable.'),
-    });
   }
 
   envoyer() {

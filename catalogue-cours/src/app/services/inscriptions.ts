@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { InscriptionCours, NouvelleInscription } from '../models/inscription-cours';
 import { Session } from './session';
@@ -13,11 +13,36 @@ export class Inscriptions {
   private _liste = signal<InscriptionCours[]>([]);
   readonly liste = this._liste.asReadonly();
 
+  private _erreur = signal('');
+  readonly erreur = this._erreur.asReadonly();
+
+  // Valeurs dérivées de la liste
+  readonly nombre = computed(() => this._liste().length);
+  private idsCours = computed(() => new Set(this._liste().map((i) => i.coursId)));
+
+  constructor() {
+    // Chaque fois que la session change, on resynchronise les inscriptions
+    effect(() => {
+      if (this.session.connecte()) {
+        this.charger().subscribe({
+          error: () => this._erreur.set('Impossible de charger vos inscriptions.'),
+        });
+      } else {
+        this._liste.set([]);
+      }
+    });
+  }
+
   // READ : les inscriptions de l'utilisateur connecté
   charger(): Observable<InscriptionCours[]> {
     return this.http
       .get<InscriptionCours[]>('/inscriptions', { params: { utilisateur: this.session.nom() } })
-      .pipe(tap((liste) => this._liste.set(liste)));
+      .pipe(
+        tap((liste) => {
+          this._liste.set(liste);
+          this._erreur.set('');
+        }),
+      );
   }
 
   // CREATE
@@ -43,10 +68,6 @@ export class Inscriptions {
   }
 
   estInscrit(coursId: number): boolean {
-    return this._liste().some((i) => i.coursId === coursId);
-  }
-
-  vider() {
-    this._liste.set([]);
+    return this.idsCours().has(coursId);
   }
 }

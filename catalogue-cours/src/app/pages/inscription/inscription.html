@@ -1,4 +1,8 @@
-@if (cours(); as c) {
+@if (catalogue.chargement()) {
+  <p class="info">Chargement du cours...</p>
+} @else if (catalogue.erreur()) {
+  <p class="alerte-erreur">{{ catalogue.erreur() }}</p>
+} @else if (cours(); as c) {
   <h1>Inscription : {{ c.titre }}</h1>
   @if (confirmation()) {
     <p class="succes">{{ confirmation() }}</p>
@@ -79,10 +83,8 @@
       </button>
     </form>
   }
-} @else if (erreur()) {
-  <p class="alerte-erreur">{{ erreur() }}</p>
 } @else {
-  <p class="info">Chargement du cours...</p>
+  <p class="alerte-erreur">Ce cours est introuvable.</p>
 }
 <br>
 <a class="retour" routerLink="/cours">← Retour au catalogue</a>

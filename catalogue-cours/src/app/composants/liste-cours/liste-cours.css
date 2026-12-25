@@ -9,8 +9,10 @@
   border: 1px solid #dadae3;
   border-radius: 8px;
   padding: 16px;
+  cursor: pointer;
 }
 .carte-cours:hover { border-color: #dd0031; }
+.carte-cours.actif { border-color: #dd0031; box-shadow: 0 0 0 2px #fbd0d9; }
 .carte-cours h2 { margin: 0 0 8px; font-size: 1.15rem; }
 .carte-cours p { margin: 4px 0; }
 

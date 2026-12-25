@@ -1,38 +1,40 @@
 import { UpperCasePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Cours } from '../../models/cours';
-import { FiltreCoursPipe } from '../../pipes/filtre-cours';
-import { TriCoursPipe } from '../../pipes/tri-cours';
 import { Catalogue } from '../../services/catalogue';
 
 @Component({
-  imports: [FormsModule, RouterLink, UpperCasePipe, FiltreCoursPipe, TriCoursPipe],
+  imports: [FormsModule, RouterLink, UpperCasePipe],
   selector: 'app-liste-cours',
   styleUrl: './liste-cours.css',
   templateUrl: './liste-cours.html',
 })
-export class ListeCours implements OnInit {
-  private catalogue = inject(Catalogue);
+export class ListeCours {
+  catalogue = inject(Catalogue);
 
-  recherche = '';
-  tri: 'asc' | 'desc' = 'asc';
+  coursSelectionne = output<Cours>();
+  coursActif = signal<Cours | null>(null);
 
-  cours = signal<Cours[]>([]);
-  chargement = signal(true);
-  erreur = signal('');
+  recherche = signal('');
+  categorie = signal(''); // chaîne vide = toutes
+  tri = signal<'asc' | 'desc'>('asc');
 
-  ngOnInit() {
-    this.catalogue.lister().subscribe({
-      next: (liste) => {
-        this.cours.set(liste);
-        this.chargement.set(false);
-      },
-      error: () => {
-        this.erreur.set("Impossible de charger les cours. L'API est-elle démarrée ?");
-        this.chargement.set(false);
-      },
-    });
+  // Liste déduite des cours, de la recherche, de la catégorie et du sens du tri
+  coursAffiches = computed(() => {
+    const q = this.recherche().trim().toLowerCase();
+    const cat = this.categorie();
+    const liste = this.catalogue
+      .cours()
+      .filter((c) => c.titre.toLowerCase().includes(q))
+      .filter((c) => !cat || c.categorie === cat)
+      .sort((a, b) => a.titre.localeCompare(b.titre));
+    return this.tri() === 'desc' ? liste.reverse() : liste;
+  });
+
+  selectionner(c: Cours) {
+    this.coursActif.set(c);
+    this.coursSelectionne.emit(c);
   }
 }

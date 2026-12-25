@@ -12,6 +12,16 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## API simulée (TP7 et TP8)
+
+L'application lit ses données sur une API json-server. À démarrer dans un second terminal :
+
+```bash
+npm run api
+```
+
+L'API répond sur `http://localhost:3000` (routes `/cours` et `/inscriptions`).
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
