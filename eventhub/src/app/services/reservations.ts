@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { estTermine, placesRestantes } from '../modeles/evenement';
-import { Reservation } from '../modeles/reservation';
+import { MAX_PLACES, Reservation } from '../modeles/reservation';
 import { Evenements } from './evenements';
 import { Session } from './session';
 
@@ -32,6 +32,8 @@ export class Reservations {
       !evenement ||
       estTermine(evenement) ||
       this.aReserve(evenementId) ||
+      nbPlaces < 1 ||
+      nbPlaces > MAX_PLACES ||
       nbPlaces > placesRestantes(evenement)
     ) {
       return false;
