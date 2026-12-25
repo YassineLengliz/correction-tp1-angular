@@ -1,0 +1,6 @@
+main { max-width: 1160px; min-height: 75vh; margin: 0 auto; padding: 28px 24px 40px; }
+.pied-page-attente { padding: 18px; text-align: center; }
+
+@media (max-width: 700px) {
+  main { padding: 20px 16px 32px; }
+}
