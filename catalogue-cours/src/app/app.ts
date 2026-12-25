@@ -1,19 +1,21 @@
-import { Component } from '@angular/core';
-import { DetailCours } from './composants/detail-cours/detail-cours';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { EnTete } from './composants/en-tete/en-tete';
-import { Cours, ListeCours } from './composants/liste-cours/liste-cours';
 import { PiedPage } from './composants/pied-page/pied-page';
+import { Session } from './services/session';
 
 @Component({
   selector: 'app-root',
-  imports: [EnTete, ListeCours, DetailCours, PiedPage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, EnTete, PiedPage],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  coursSelectionne: Cours | null = null;
+  session = inject(Session);
+  private router = inject(Router);
 
-  onSelectionCours(c: Cours) {
-    this.coursSelectionne = c;
+  deconnecter() {
+    this.session.deconnecter();
+    this.router.navigateByUrl('/');
   }
 }
