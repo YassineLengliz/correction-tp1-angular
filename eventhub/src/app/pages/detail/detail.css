@@ -19,6 +19,8 @@ dd { margin: 0; font-weight: 600; }
 .barre { height: 12px; overflow: hidden; border-radius: 6px; background: #dbe3e8; }
 .barre__niveau { height: 100%; background: var(--principal); }
 
+.attente { min-height: 120px; color: var(--texte-doux); }
+
 @media (max-width: 700px) {
   .detail { padding: 18px; }
 }

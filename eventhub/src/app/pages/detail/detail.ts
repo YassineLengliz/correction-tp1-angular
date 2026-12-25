@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
+import { EvenementsRecommandes } from '../../composants/evenements-recommandes/evenements-recommandes';
 import { estTermine, placesRestantes } from '../../modeles/evenement';
 import { EtatPlacesPipe } from '../../pipes/etat-places';
 import { Evenements } from '../../services/evenements';
@@ -9,7 +10,7 @@ import { Reservations } from '../../services/reservations';
 
 @Component({
   selector: 'app-detail',
-  imports: [BadgeCategorie, DatePipe, EtatPlacesPipe, RouterLink],
+  imports: [BadgeCategorie, DatePipe, EtatPlacesPipe, EvenementsRecommandes, RouterLink],
   templateUrl: './detail.html',
   styleUrl: './detail.css',
 })
