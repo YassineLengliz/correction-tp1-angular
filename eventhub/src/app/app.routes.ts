@@ -9,4 +9,9 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/detail/detail').then((m) => m.Detail),
     title: 'Détail · EventHub',
   },
+  {
+    path: 'connexion',
+    loadComponent: () => import('./pages/connexion/connexion').then((m) => m.Connexion),
+    title: 'Connexion · EventHub',
+  },
 ];
