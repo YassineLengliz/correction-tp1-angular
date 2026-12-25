@@ -1,8 +1,11 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { estTermine, placesRestantes } from '../modeles/evenement';
 import { MAX_PLACES, Reservation } from '../modeles/reservation';
 import { Evenements } from './evenements';
 import { Session } from './session';
+import { ecrire, lire } from './stockage';
+
+const CLE = 'eventhub-reservations';
 
 @Injectable({ providedIn: 'root' })
 export class Reservations {
@@ -10,7 +13,9 @@ export class Reservations {
   private session = inject(Session);
 
   // Toutes les réservations, tous utilisateurs confondus
-  private _liste = signal<Reservation[]>([]);
+  private _liste = signal<Reservation[]>(
+    lire<Reservation>(CLE).map((r) => ({ ...r, dateReservation: new Date(r.dateReservation) })),
+  );
 
   // Celles de l'utilisateur connecté : recalculées si la liste ou la session change
   readonly miennes = computed(() => {
@@ -18,6 +23,11 @@ export class Reservations {
     return this._liste().filter((r) => r.email === email);
   });
   readonly nombre = computed(() => this.miennes().length);
+
+  constructor() {
+    // Sauvegarde automatique à chaque changement de la liste
+    effect(() => ecrire(CLE, this._liste()));
+  }
 
   aReserve(evenementId: number): boolean {
     return this.miennes().some((r) => r.evenementId === evenementId);
