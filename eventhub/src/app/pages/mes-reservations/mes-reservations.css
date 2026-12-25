@@ -1,0 +1,16 @@
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  max-width: 760px;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--blanc);
+}
+h2 { margin: 0 0 4px; font-size: 1.1rem; }
+p { margin: 2px 0; }
+.doux { color: var(--texte-doux); }

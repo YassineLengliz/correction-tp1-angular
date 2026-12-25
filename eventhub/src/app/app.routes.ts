@@ -17,6 +17,13 @@ export const routes: Routes = [
     title: 'Réserver · EventHub',
   },
   {
+    path: 'mes-reservations',
+    loadComponent: () =>
+      import('./pages/mes-reservations/mes-reservations').then((m) => m.MesReservations),
+    canActivate: [authGuard],
+    title: 'Mes réservations · EventHub',
+  },
+  {
     path: 'connexion',
     loadComponent: () => import('./pages/connexion/connexion').then((m) => m.Connexion),
     title: 'Connexion · EventHub',
