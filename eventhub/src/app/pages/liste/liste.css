@@ -1,0 +1,5 @@
+.titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 24px; }
+.titre p { margin: 0 0 16px; }
+
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.vide { grid-column: 1 / -1; padding: 32px 0; color: var(--texte-doux); }

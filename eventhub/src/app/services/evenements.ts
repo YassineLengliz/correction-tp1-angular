@@ -8,6 +8,10 @@ export class Evenements {
   private _liste = signal<Evenement[]>(EVENEMENTS);
   readonly liste = this._liste.asReadonly();
 
+  // Identifiants des événements mis en favoris
+  private _favoris = signal<number[]>([]);
+  readonly favoris = this._favoris.asReadonly();
+
   trouver(id: number): Evenement | undefined {
     return this._liste().find((e) => e.id === id);
   }
@@ -26,5 +30,9 @@ export class Evenements {
     this._liste.update((l) =>
       l.map((e) => (e.id === id ? { ...e, placesReservees: e.placesReservees + nb } : e)),
     );
+  }
+
+  basculerFavori(id: number) {
+    this._favoris.update((l) => (l.includes(id) ? l.filter((f) => f !== id) : [...l, id]));
   }
 }

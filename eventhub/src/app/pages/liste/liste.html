@@ -1,0 +1,16 @@
+<div class="titre">
+  <h1>Événements</h1>
+  <p>Favoris : <strong>{{ evenements.favoris().length }}</strong></p>
+</div>
+
+<section class="grille">
+  @for (e of evenements.liste(); track e.id) {
+    <app-carte-evenement
+      [evenement]="e"
+      [estFavori]="evenements.favoris().includes(e.id)"
+      (favori)="evenements.basculerFavori($event.id)"
+    />
+  } @empty {
+    <p class="vide">Aucun événement ne correspond à votre recherche</p>
+  }
+</section>

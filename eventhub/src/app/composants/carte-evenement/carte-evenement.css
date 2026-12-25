@@ -1,0 +1,44 @@
+:host { display: block; }
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--blanc);
+}
+.carte:hover { border-color: var(--principal); }
+
+.entete { display: flex; justify-content: space-between; align-items: center; }
+.mention { font-size: 0.9rem; font-weight: 700; color: var(--texte-doux); }
+
+h2 { margin: 12px 0 2px; font-size: 1.15rem; line-height: 1.3; }
+h2 a { color: var(--encre); text-decoration: none; }
+/* Le lien du titre couvre toute la carte : elle est cliquable partout */
+h2 a::after { content: ''; position: absolute; inset: 0; }
+
+p { margin: 3px 0; }
+.club { margin-bottom: 8px; color: var(--texte-doux); }
+.tarif { margin-bottom: 14px; font-weight: 600; }
+
+.favori {
+  position: relative; /* passe au-dessus du lien qui couvre la carte */
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 7px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background: var(--blanc);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.favori:hover { border-color: var(--principal); }
+.favori--actif { border-color: #f0a202; background: #fff6e0; }
+
+.carte--terminee { background: #e6eaed; color: var(--texte-doux); }
+.carte--terminee h2 a { color: var(--texte-doux); }
