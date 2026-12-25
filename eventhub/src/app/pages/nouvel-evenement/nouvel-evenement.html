@@ -1,0 +1,75 @@
+<h1>Nouvel événement</h1>
+
+<form class="formulaire" [formGroup]="form" (ngSubmit)="publier()" novalidate>
+  <div class="champ">
+    <label for="titre">Titre</label>
+    <input id="titre" formControlName="titre" />
+    @if (titre.invalid && titre.touched) {
+      <p class="erreur">
+        @if (titre.hasError('required')) { Le titre est obligatoire. }
+        @else { Le titre doit contenir entre 5 et 60 caractères. }
+      </p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="description">Description</label>
+    <textarea id="description" rows="4" formControlName="description"></textarea>
+    @if (description.invalid && description.touched) {
+      <p class="erreur">
+        @if (description.hasError('required')) { La description est obligatoire. }
+        @else { Au moins 20 caractères (encore {{ 20 - description.value.length }}). }
+      </p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="categorie">Catégorie</label>
+    <select id="categorie" formControlName="categorie">
+      @for (c of categories; track c.valeur) {
+        <option [value]="c.valeur">{{ c.libelle }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="champ">
+    <label for="club">Club</label>
+    <input id="club" formControlName="club" />
+    @if (club.invalid && club.touched) {
+      <p class="erreur">Le club est obligatoire.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="lieu">Lieu</label>
+    <input id="lieu" formControlName="lieu" />
+    @if (lieu.invalid && lieu.touched) {
+      <p class="erreur">Le lieu est obligatoire.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="date">Date et heure</label>
+    <input id="date" type="datetime-local" formControlName="date" />
+    @if (date.invalid && date.touched) {
+      <p class="erreur">
+        @if (date.hasError('required')) { La date est obligatoire. }
+        @else { La date doit être dans le futur. }
+      </p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="capacite">Capacité</label>
+    <input id="capacite" type="number" min="5" formControlName="capacite" />
+    @if (capacite.invalid && capacite.touched) {
+      <p class="erreur">La capacité doit être un nombre entier d'au moins 5 places.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label class="case"><input type="checkbox" formControlName="gratuit" /> Événement gratuit</label>
+  </div>
+
+  <button class="bouton" type="submit" [disabled]="form.invalid">Publier</button>
+</form>
