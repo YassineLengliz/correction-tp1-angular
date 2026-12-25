@@ -1,3 +1,6 @@
-<app-en-tete></app-en-tete> 
-<app-liste-cours></app-liste-cours> 
+<app-en-tete></app-en-tete>
+<app-liste-cours (coursSelectionne)="onSelectionCours($event)"></app-liste-cours>
+<section class="zone-detail">
+  <app-detail-cours [cours]="coursSelectionne"></app-detail-cours>
+</section>
 <app-pied-page></app-pied-page>

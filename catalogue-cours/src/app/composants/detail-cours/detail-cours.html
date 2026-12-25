@@ -1,0 +1,10 @@
+@if (cours) {
+  <aside class="detail-cours">
+    <h2>{{ cours.titre }}</h2>
+    <p>Catégorie : {{ cours.categorie }}</p>
+    <p>Durée : {{ cours.duree }}</p>
+    <p>Places disponibles : {{ cours.places }}</p>
+  </aside>
+} @else {
+  <p class="aucun-cours">Sélectionnez un cours pour afficher son détail.</p>
+}
