@@ -1,4 +1,8 @@
+import { UpperCasePipe } from '@angular/common';
 import { Component, EventEmitter, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { FiltreCoursPipe } from '../../pipes/filtre-cours';
+import { TriCoursPipe } from '../../pipes/tri-cours';
 
 export interface Cours {
   titre: string;
@@ -8,7 +12,7 @@ export interface Cours {
 }
 
 @Component({
-  imports: [],
+  imports: [FormsModule, UpperCasePipe, FiltreCoursPipe, TriCoursPipe],
   selector: 'app-liste-cours',
   styleUrl: './liste-cours.css',
   templateUrl: './liste-cours.html',
@@ -16,6 +20,8 @@ export interface Cours {
 export class ListeCours {
   @Output() coursSelectionne = new EventEmitter<Cours>();
   coursActif: Cours | null = null;
+  recherche = '';
+  tri: 'asc' | 'desc' = 'asc';
 
   cours: Cours[] = [
     { titre: 'Angular avancé', categorie: 'Front-end', duree: '12h', places: 8 },

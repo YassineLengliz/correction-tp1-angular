@@ -3,4 +3,10 @@
 <section class="zone-detail">
   <app-detail-cours [cours]="coursSelectionne"></app-detail-cours>
 </section>
-<app-pied-page></app-pied-page>
+@defer (on viewport) {
+  <app-pied-page></app-pied-page>
+} @placeholder {
+  <div class="pied-page-placeholder">...</div>
+} @loading {
+  <p>Chargement...</p>
+}

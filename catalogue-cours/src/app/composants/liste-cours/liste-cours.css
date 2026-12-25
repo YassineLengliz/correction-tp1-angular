@@ -16,3 +16,28 @@
 .carte-cours.actif { border-color: #dd0031; box-shadow: 0 0 0 2px #fbd0d9; }
 .carte-cours h2 { margin: 0 0 8px; font-size: 1.15rem; }
 .carte-cours p { margin: 4px 0; }
+
+.controles { display: flex; flex-wrap: wrap; gap: 12px; padding: 24px 24px 0; }
+.controles input,
+.controles select {
+  padding: 8px 10px;
+  border: 1px solid #dadae3;
+  border-radius: 6px;
+  font: inherit;
+}
+.controles input { flex: 1 1 220px; max-width: 360px; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge--frontend { background: #c3002f; }
+.badge--backend { background: #1f6f4a; }
+.badge--langage { background: #2456a6; }
+.badge--autre { background: #5c5c6e; }
+
+.liste-vide { color: #6b6b7b; font-style: italic; }
