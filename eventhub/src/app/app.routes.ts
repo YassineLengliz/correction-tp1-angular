@@ -36,4 +36,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/connexion/connexion').then((m) => m.Connexion),
     title: 'Connexion · EventHub',
   },
+  // La route joker reste toujours en dernier
+  {
+    path: '**',
+    loadComponent: () => import('./pages/introuvable/introuvable').then((m) => m.Introuvable),
+    title: 'Page introuvable · EventHub',
+  },
 ];
