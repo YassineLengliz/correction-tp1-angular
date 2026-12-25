@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { EnTete } from './composants/en-tete/en-tete';
 import { PiedPage } from './composants/pied-page/pied-page';
+import { Inscriptions } from './services/inscriptions';
 import { Session } from './services/session';
 
 @Component({
@@ -12,6 +13,7 @@ import { Session } from './services/session';
 })
 export class App {
   session = inject(Session);
+  inscriptions = inject(Inscriptions);
   private router = inject(Router);
 
   deconnecter() {
